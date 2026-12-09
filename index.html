@@ -376,6 +376,15 @@ body::before{height:100vh;height:100lvh;min-height:100%}
 
 .remc{text-align:center}
 .remi{width:58px;height:58px;margin:4px auto 10px;border-radius:18px;background:var(--btn);color:var(--onpri);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px var(--glow)}
+
+/* Sans flou : verre dépoli retiré, fonds plus pleins, texte net */
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root{--gcard:rgba(255,255,255,.78)}
+:root[data-theme="dark"]{--gcard:rgba(30,30,38,.88)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gcard:rgba(30,30,38,.88)}}
+.sheet .card{background:var(--card)!important}
+input,select,textarea{background:rgba(255,255,255,.75)}
+.bn,.bs{filter:none;text-shadow:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 </style>
 </head>
 <body>
