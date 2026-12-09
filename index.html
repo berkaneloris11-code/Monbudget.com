@@ -385,6 +385,22 @@ body::before{height:100vh;height:100lvh;min-height:100%}
 .sheet .card{background:var(--card)!important}
 input,select,textarea{background:rgba(255,255,255,.75)}
 .bn,.bs{filter:none;text-shadow:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* Catégories : sélection lisible en sombre, sans lueur coupée */
+.qc.on,.seg button.on{box-shadow:none!important}
+.chips.qrow{padding-bottom:6px}
+:root[data-theme="dark"] .qc.on{background:var(--btn);color:var(--onpri);border-color:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qc.on{background:var(--btn);color:var(--onpri);border-color:transparent}}
+
+/* Bouton Appliquer lisible en sombre */
+:root[data-theme="dark"] .pjm .pap{background:var(--btn);color:var(--onpri);border:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pjm .pap{background:var(--btn);color:var(--onpri);border:0}}
+
+/* Guide : case ronde qui se remplit en plein au toucher, sans coche */
+.chk input[type=checkbox]:checked{background:var(--btn)!important;border-color:transparent!important;animation:chkpop .22s ease-out}
+.chk input[type=checkbox]:checked::after{content:none!important;display:none!important}
+@keyframes chkpop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.chk input[type=checkbox]:checked{animation:none}}
 </style>
 </head>
 <body>
