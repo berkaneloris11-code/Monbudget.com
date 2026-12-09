@@ -401,9 +401,22 @@ input,select,textarea{background:rgba(255,255,255,.75)}
 .chk input[type=checkbox]:checked::after{content:none!important;display:none!important}
 @keyframes chkpop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.chk input[type=checkbox]:checked{animation:none}}
+
+/* Ouverture sobre : petit logo B, lueur violette douce, fondu */
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--tx);background:radial-gradient(70% 38% at 50% 46%,rgba(190,195,240,.6),transparent 72%),var(--bg);animation:spOut .45s ease-in .8s forwards}
+.sp-logo{animation:spLogo .6s cubic-bezier(.2,.8,.2,1) both,spLogoOut .45s ease-in .8s forwards}
+.sp-t{font-size:11px;font-weight:600;letter-spacing:.42em;padding-left:.42em;color:var(--mut);animation:spText .6s cubic-bezier(.2,.8,.2,1) .12s both}
+@keyframes spLogo{from{opacity:0;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes spLogoOut{to{transform:scale(1.14)}}
+@keyframes spText{from{opacity:0;letter-spacing:.6em}to{opacity:1;letter-spacing:.42em}}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+:root[data-theme="dark"] #splash{background:radial-gradient(70% 38% at 50% 46%,rgba(112,102,224,.3),transparent 72%),var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #splash{background:radial-gradient(70% 38% at 50% 46%,rgba(112,102,224,.3),transparent 72%),var(--bg)}}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><svg class="sp-logo" viewBox="44 26 116 168" width="40" height="58"><path fill="currentColor" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="currentColor" d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg><div class="sp-t">BERINSERG</div></div></div>
 <header class="brand"><div class="bn">MonBudget</div><div class="bs"><svg class="mono" width="9" height="13" viewBox="44 26 116 168" aria-hidden="true" style="color:var(--tx)"><path fill="currentColor" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="currentColor" d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg>A BERINSERG PRODUCT</div><button class="eye" id="eye" onclick="tgHide()" aria-label="Masquer les montants"></button></header>
 <nav class="tabs" id="tb"></nav>
 <div id="app"></div>
@@ -806,5 +819,6 @@ document.addEventListener("touchend",function(e){var t=e.changedTouches[0],dx=t.
 (async function(){try{if(!window.claude)return cst("local");cst("load");var u=await claude.use("user"),d=await claude.use("db");if(!u||!d)return cst("local");var id=await u.id();if(!id)return cst("local");CREF=d.doc("data/users/"+id+"/budget");var s=await CREF.get();if(s.exists){var c=JSON.parse(s.data().d);if((c.ts||0)>(S.ts||0)){S=c;if(S.noTour)tour=-1;S.buys=S.buys||[];try{localStorage.setItem("budget-v1",JSON.stringify(S))}catch(e){}seeding=true;go(mk(new Date()));seeding=false;return cst("ok")}}await CREF.set({d:JSON.stringify(S),ts:S.ts||Date.now()});cst("ok")}catch(e){cst("err")}})();
 go(mk(new Date()));seeding=false;if(!S.noTour){tour=0;render()}else if(!SET().rem){remAsk=true;render()}
 </script>
+<script>(function(){var e=document.getElementById("splash");if(!e)return;function r(){if(e&&e.parentNode&&e.parentNode.removeChild)e.parentNode.removeChild(e);e=null}try{e.addEventListener("click",r)}catch(x){}setTimeout(r,1300)})();</script>
 </body>
 </html>
