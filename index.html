@@ -233,18 +233,18 @@ html.hide input:focus{filter:none}
 @keyframes dwP{0%,48%{height:0}58%,90%{height:50px}100%{height:0}}
 @keyframes dwC{0%,48%{transform:rotate(0)}58%,90%{transform:rotate(180deg)}100%{transform:rotate(0)}}
 .d-tar .dm-f{animation:dtF 4s var(--ios) infinite}
-.d-tar .dm-r{left:190px;top:68px;width:34px;height:34px;animation:dRip 4s infinite}
+.d-tar .dm-r{left:182px;top:56px;width:34px;height:34px;animation:dRip 4s infinite}
 .d-tar .fl{height:100%;border-radius:99px;background:var(--btn);animation:dtL 4s infinite}
 .d-tar .nm{animation:dtN 4s infinite}
-@keyframes dtF{0%{left:120px;top:104px;opacity:0}12%{opacity:1;left:130px;top:96px}38%{left:194px;top:72px}46%{transform:scale(.78)}54%{transform:scale(1)}80%{left:194px;top:72px;opacity:1}92%,100%{opacity:0;left:194px;top:72px}}
+@keyframes dtF{0%{left:140px;top:104px;opacity:0}12%{opacity:1;left:160px;top:96px}38%{left:186px;top:60px}46%{transform:scale(.78)}54%{transform:scale(1)}80%{left:186px;top:60px;opacity:1}92%,100%{opacity:0;left:186px;top:60px}}
 @keyframes dtL{0%,48%{width:30%}60%,92%{width:58%}100%{width:30%}}
 @keyframes dtN{0%,48%{opacity:0}58%,92%{opacity:1}100%{opacity:0}}
 .d-plu .dm-f{animation:dpF 4s var(--ios) infinite}
-.d-plu .dm-r{left:12px;top:84px;width:216px;height:22px;border-radius:11px;animation:dRip 4s infinite}
+.d-plu .dm-r{left:24px;top:84px;width:204px;height:22px;border-radius:11px;animation:dRip 4s infinite}
 .d-plu .am{animation:dpA 4s var(--ios) infinite}
 .d-plu .tt{position:absolute;left:24px;right:24px;bottom:-30px;height:22px;border-radius:11px;background:var(--btn);color:var(--onpri);font-weight:700;font-size:10.5px;line-height:22px;text-align:center;white-space:nowrap;animation:dpS 4s var(--ios) infinite}
 .d-plu .ch{position:absolute;top:52px;height:18px;border-radius:9px;padding:0 8px;font-size:10px;font-weight:600;line-height:18px;white-space:nowrap}
-@keyframes dpF{0%{left:170px;top:106px;opacity:0}14%{opacity:1;left:150px;top:100px}40%{left:108px;top:88px}48%{transform:scale(.78)}56%{transform:scale(1)}70%{opacity:1;left:108px;top:88px}84%,100%{opacity:0;left:108px;top:88px}}
+@keyframes dpF{0%{left:170px;top:106px;opacity:0}14%{opacity:1;left:150px;top:100px}40%{left:113px;top:82px}48%{transform:scale(.78)}56%{transform:scale(1)}70%{opacity:1;left:113px;top:82px}84%,100%{opacity:0;left:113px;top:82px}}
 @keyframes dpA{0%,8%{opacity:0}18%,56%{opacity:1}62%,100%{opacity:0}}
 @keyframes dpS{0%,58%{bottom:-30px}68%,90%{bottom:6px}100%{bottom:-30px}}
 .d-set .dm-f{animation:dsF 4s var(--ios) infinite}
@@ -490,6 +490,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--tx);background:#fff}
 .tour .dots{gap:8px;margin:20px 0 20px}
 .tour:not(.remc) .add{justify-content:center}
 body .tour:not(.remc) .add button#tn{flex:0 1 270px!important;min-height:50px;border-radius:999px;font-size:16px;background:var(--pri)!important;box-shadow:0 2px 10px rgba(11,11,13,.12)!important}
+/* Fenêtres avec saisie : ancrées en haut, fond franc, sans flou */
+.sheet.mid:has(.tour.remc input) h2{text-wrap:balance}
+.sheet.mid:has(.tour.remc input){align-items:flex-start;padding-top:calc(env(safe-area-inset-top,0px) + 56px);background:rgba(0,0,0,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
 </style>
 </head>
 <body>
@@ -870,7 +873,7 @@ function demo(n){
  if(n==="home")return '<div class="demo d-home"><div class="dm-b" style="left:14px;top:10px;width:30px;height:30px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></div><div class="dm-t" style="left:0;right:0;top:17px;text-align:center"><span class="a">Décembre 2026</span><span class="b" style="position:absolute;left:0;right:0">Novembre 2026</span></div><div class="dm-b" style="right:14px;top:10px;width:30px;height:30px;opacity:.4"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div><div class="dm-card" style="left:14px;right:14px;top:52px;height:52px"><div class="dm-m" style="position:absolute;left:12px;top:8px">Reste libre ce mois-ci</div><div class="dm-t" style="left:12px;top:24px;font-size:18px;color:#1e8e4e">1 177,00 €</div></div>'+f+'</div>';
  if(n==="wallet")return '<div class="demo d-wal"><div class="dm-card" style="left:12px;right:12px;top:8px;height:36px"><div class="dm-t" style="left:12px;top:11px">Loyer</div><div class="dm-t" style="right:52px;top:11px">− 650 €</div><div class="dm-b" style="right:8px;top:3px;width:30px;height:30px;box-shadow:none;background:var(--fill)"><span class="ch" style="display:flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div></div><div class="pn"><div class="dm-m" style="position:absolute;left:12px;top:9px">Montant</div><div style="position:absolute;left:12px;top:26px;width:70px;height:14px;border-radius:7px;background:var(--fill)"></div><div style="position:absolute;right:12px;top:26px;width:70px;height:14px;border-radius:7px;background:var(--fill)"></div></div>'+f+'</div>';
  if(n==="target")return '<div class="demo d-tar"><div class="dm-card" style="left:14px;right:14px;top:10px;height:96px"><div class="dm-t" style="left:12px;top:10px">Voyage</div><div class="dm-t nm" style="right:12px;top:10px;color:#1e8e4e">+ 50 €</div><div style="position:absolute;left:12px;right:12px;top:34px;height:8px;border-radius:99px;background:var(--fill);overflow:hidden"><div class="fl"></div></div><div class="dm-m" style="position:absolute;left:12px;top:52px">Versement</div><div class="dm-b" style="right:12px;top:48px;width:30px;height:30px;background:var(--btn);color:var(--onpri)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div></div>'+f+'</div>';
- if(n==="plus")return '<div class="demo d-plu"><div class="dm-card" style="left:12px;right:12px;top:8px;height:100px"><div class="dm-t" style="left:12px;top:8px;font-size:11px">Ajouter une dépense</div><div style="position:absolute;left:12px;right:12px;top:24px;height:22px;border-radius:8px;background:var(--fill)"></div><div class="dm-t am" style="left:0;right:0;top:27px;text-align:center;font-size:14px">12,50 €</div><div class="ch" style="left:12px;background:var(--btn);color:var(--onpri)">Courses alimentaires</div><div class="ch" style="left:128px;background:var(--fill);color:var(--tx)">Transport</div><div style="position:absolute;left:12px;right:12px;top:80px;height:22px;border-radius:11px;background:var(--btn);color:var(--onpri);font-weight:700;font-size:11px;line-height:22px;text-align:center;top:76px">Ajouter</div></div><div class="tt">Courses : reste 331,00 €</div>'+f+'</div>';
+ if(n==="plus")return '<div class="demo d-plu"><div class="dm-card" style="left:12px;right:12px;top:8px;height:100px"><div class="dm-t" style="left:12px;top:8px;font-size:11px">Ajouter une dépense</div><div style="position:absolute;left:12px;right:12px;top:24px;height:22px;border-radius:8px;background:var(--fill)"></div><div class="dm-t am" style="left:0;right:0;top:27px;text-align:center;font-size:14px">12,50 €</div><div style="position:absolute;left:12px;top:52px;display:flex;gap:6px"><div class="ch" style="position:static;background:var(--btn);color:var(--onpri)">Courses</div><div class="ch" style="position:static;background:var(--fill);color:var(--tx)">Transport</div></div><div style="position:absolute;left:12px;right:12px;top:80px;height:22px;border-radius:11px;background:var(--btn);color:var(--onpri);font-weight:700;font-size:11px;line-height:22px;text-align:center;top:76px">Ajouter</div></div><div class="tt">Courses : reste 331,00 €</div>'+f+'</div>';
  if(n==="sliders")return '<div class="demo d-set"><div class="dm-card" style="left:14px;right:14px;top:30px;height:56px"><div class="dm-t" style="left:12px;top:12px">Charges à deux</div><div class="dm-m" style="position:absolute;left:12px;top:30px">Touche pour activer</div></div><div class="dsw"><i></i></div>'+f+'</div>';
 if(n==="nums")return '<div class="demo d-num"><div class="dm-card nA" style="left:10px;width:106px;top:14px;height:88px"><div class="dm-m" style="position:absolute;left:10px;top:10px">Reste libre</div><div class="dm-t" style="left:10px;top:28px;font-size:15px;color:#1e8e4e">1 177 €</div><div class="dm-m" style="position:absolute;left:10px;top:54px;right:8px;line-height:1.25;white-space:normal;font-size:10px">une fois tout payé</div></div><div class="dm-card nB" style="right:10px;width:106px;top:14px;height:88px"><div class="dm-m" style="position:absolute;left:10px;top:10px">Solde actuel</div><div class="dm-t" style="left:10px;top:28px;font-size:15px">2 050 €</div><div class="dm-m" style="position:absolute;left:10px;top:54px;right:8px;line-height:1.25;white-space:normal;font-size:10px">sur ton compte</div></div></div>';
  if(n==="start")return '<div class="demo d-sta"><div class="dm-card" style="left:24px;right:24px;top:14px;height:32px"><div class="dm-t" style="left:0;right:0;top:9px;text-align:center;font-size:12px">Je démarre en cours de mois</div></div><div class="pn"><div class="dm-m" style="position:absolute;left:12px;top:15px">Argent sur ton compte</div><div class="dm-t" style="right:12px;top:14px;font-size:13px">1 500 €</div></div>'+f+'</div>';
@@ -923,7 +926,7 @@ var remAsk=false;
 function tourEnd(){var e=document.getElementById("nm-t");if(e){var v=nmClean(e.value);if(v||SET().name===undefined)SET().name=v}tour=-1;if(SET().name===undefined)nameAsk=true;else if(!SET().rem)remAsk=true;save();render();if(nameAsk)nameFocus()}
 var nameAsk=false;
 function nmClean(v){return String(v).replace(/\s+/g," ").trim().slice(0,24).replace(/(^|[\s-])(\S)/g,function(m,a,b){return a+b.toUpperCase()})}
-function nameFocus(){setTimeout(function(){var e=document.getElementById("nm-in");if(e)try{e.focus()}catch(x){}},350)}
+function nameFocus(){setTimeout(function(){var e=document.getElementById("nm-in");if(e)try{e.focus({preventScroll:true})}catch(x){try{e.focus()}catch(y){}}},350)}
 function nameDone(skip){var e=document.getElementById("nm-in"),v=skip||!e?"":nmClean(e.value);SET().name=v;nameAsk=false;if(!SET().rem)remAsk=true;else wzMaybe();save();render()}
 function setName(v){SET().name=nmClean(v);save();render();toast(SET().name?"Prénom enregistré":"Prénom retiré")}
 function hello(){var n=SET().name;if(!n)return"";var h=new Date().getHours();return '<div class="hello">'+(h>=18||h<4?"Bonsoir":"Bonjour")+', <b>'+esc(n)+'</b></div>'}
@@ -931,7 +934,7 @@ function nameH(){if(!nameAsk||tour>=0)return"";return '<div class="sheet mid"><d
 /* Modifier une dépense : montant, note, catégorie, suppression */
 var ed=null;
 function edFind(){if(!ed)return null;var l=ed.k==="b"?S.buys:S.items,r=null;l.forEach(function(i){if(i.id===ed.id)r=i});return r}
-function edOpen(k,id){ed={k:k,id:id};render();setTimeout(function(){var e=document.getElementById("ed-a");if(e&&e.select){e.focus();e.select()}},200)}
+function edOpen(k,id){ed={k:k,id:id};render();setTimeout(function(){var e=document.getElementById("ed-a");if(e&&e.select){try{e.focus({preventScroll:true})}catch(x){e.focus()}e.select()}},200)}
 function edClose(){ed=null;render()}
 function edSave(){var it=edFind();if(!it)return edClose();var a=num(document.getElementById("ed-a").value),n=document.getElementById("ed-n").value.trim(),c=document.getElementById("ed-c").value;if(!(a>0)){toast("Indique un montant");return}
  var cur=ed.k==="b"?"__shop":(it.cat||"");
@@ -946,7 +949,7 @@ function edH(){var it=edFind();if(!ed||!it||tour>=0||nameAsk||remAsk||wz>=0)retu
 var wz=-1;
 function wzMaybe(){if(!S.items.some(function(x){return x.amount>0})&&!(S.start>0)&&!SET().wzSeen){SET().wzSeen=1;wz=0}}
 function wzOpen(){wz=0;render();wzFocus()}
-function wzFocus(){setTimeout(function(){var e=document.getElementById("wz-a");if(e&&e.focus)e.focus()},200)}
+function wzFocus(){setTimeout(function(){var e=document.getElementById("wz-a");if(e&&e.focus)try{e.focus({preventScroll:true})}catch(x){e.focus()}},200)}
 function wzClose(){wz=-1;render()}
 function wzNext(skip){
  var a=num((document.getElementById("wz-a")||{}).value),d=Math.max(1,Math.min(31,Math.round(num((document.getElementById("wz-d")||{}).value))||1));
@@ -958,7 +961,7 @@ function wzNext(skip){
  wz++;render();wzFocus()}
 function wzDep(){wz=-1;goDep()}
 function wzH(){if(wz<0||tour>=0||nameAsk||remAsk)return"";
- var Q=[["Combien as-tu sur ton compte aujourd’hui ?","Pour que ton solde soit juste dès le départ.","Argent sur ton compte (€)",0],["Quel est ton salaire par mois ?","Le montant que tu reçois chaque mois.","Salaire mensuel (€)","Jour de versement"],["Combien payes-tu de loyer ?","Prélevé chaque mois. Passe si tu n’en as pas.","Loyer mensuel (€)","Jour de prélèvement"]],h;
+ var Q=[["Combien as-tu sur ton compte aujourd’hui ?","Pour que ton solde soit juste dès le départ.","Argent sur ton compte (€)",0],["Quel est ton salaire par mois ?","Le montant que tu reçois chaque mois.","Salaire mensuel (€)","Jour de versement"],["Combien payes-tu de loyer ?","Prélevé chaque mois. Passe si tu n’en as pas.","Loyer mensuel (€)","Jour de prélèvement"]],h;
  if(wz>=3){var t=totals(),any=S.items.some(function(x){return x.amount>0})||S.start>0;
   h='<h2>C’est prêt</h2><p class="mut tp" style="text-align:center">'+(any?'Voici ce que je calcule pour ce mois-ci.':'Tu pourras tout compléter dans Budget, à ton rythme.')+'</p>'+(any?'<div style="text-align:center;margin:6px 0 4px"><div class="mut">Reste libre ce mois-ci</div><div class="big '+(t.left>=0?"ok":"bad")+'" style="font-size:34px">'+eur(t.left)+'</div></div>'+conseil(t):'')+'<div class="add" style="margin-top:12px"><button style="flex:1;background:var(--fill);color:var(--tx)" onclick="wzClose()">Terminer</button><button style="flex:2" onclick="wzDep()">Ajouter une dépense</button></div>'}
  else{var q=Q[wz];
